@@ -18,7 +18,6 @@ function addTask(tasks, title) {
   tasks.push({ title: clean, done: false });
   return tasks;
 }
-
 function toggleTask(tasks, index) {
   tasks[index].done = !tasks[index].done;
   return tasks;
@@ -29,6 +28,14 @@ function removeTask(tasks, index) {
   return tasks;
 }
 
+function countRemaining(tasks) {   
+  return tasks.filter(function (task) {     
+    return !task.done;   
+  }).length; 
+} 
+
 if (typeof module !== "undefined") {
-  module.exports = { defaultTasks, addTask, toggleTask, removeTask };
+  module.exports = { defaultTasks, addTask, toggleTask, removeTask, countRemaining };
 }
+
+
